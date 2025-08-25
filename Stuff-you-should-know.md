@@ -26,8 +26,7 @@ You can now reboot or restart your router.
 
 4. When the router offers to go through setup type no
 
-5.
- at Router> prompt type enable to enter the privileged enable mode.
+5. at Router> prompt type enable to enter the privileged enable mode.
 
 6. at Router# prompt type copy running-config startup-config
 
