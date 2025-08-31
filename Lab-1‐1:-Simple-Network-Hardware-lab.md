@@ -1,28 +1,55 @@
 # Lab 1-1: Simple Network Hardware lab
 
-1. Turn ports on 
+Network Topology
 
-2. 
-Foster Network: 192.168.3.0/24
-Skiff Network: 192.168.1.0/24
+Foster Subnet: `192.168.3.0/24`
 
-3. 
+Skiff Subnet: `192.168.1.0/24`
+
+**Router Interface Configuration (CLI)**
+
+   - Configure appropriate IP addresses on the router's FastEthernet interfaces
+   - Ensure each interface is on the correct subnet
+
+``` 
+   Router> enable
+   Router# configure terminal
+   Router(config)# interface fastethernet0/0
+   Router(config-if)# ip address 192.168.3.1 255.255.255.0
+   Router(config-if)# no shutdown
+   Router(config-if)# exit
+   Router(config)# interface fastethernet0/1
+   Router(config-if)# ip address 192.168.1.1 255.255.255.0
+   Router(config-if)# no shutdown
+   Router(config-if)# exit
+   Router(config)# exit
+
 ```
-enable
-configure terminal
-interface fastethernet 0/0
- ip address 192.168.3.1 255.255.255.0
- no shutdown
-exit
-interface fastethernet 0/1
- ip address 192.168.1.1 255.255.255.0
- no shutdown
-exit
-end
-write memory
-```
+
+### ?
 confirm
-`show ip interface brief`
+
+write memory
+
+show ip interface brief
+
+  
+**End Device Configuration**
+
+ - Configure appropriate IP addresses on:
+ - Laptop 
+
+```  
+IP Address: 192.168.3.2
+Subnet Mask: 255.255.255.0
+Default Gateway: 192.168.3.1
+```
+     - Server 
+```  
+IP Address: 192.168.1.2
+Subnet Mask: 255.255.255.0
+Default Gateway: 192.168.1.1
+```
 
 # Ping server from laptop
 
@@ -38,22 +65,47 @@ cleared the router
 
 device manager > view > show hidden devices
 
+## Steps
+
+Make sure the router configuration is clear.
+
+1. Use ethernet cables to connect gear
+
+
+2. Console into the 1841 using a USB console cable and Putty:Plug serial console cable (light blue) into USB port on Workstation. 
+
+3. Open Device Manager to see what COM port it is using: 
+
+`device manager > view > show hidden devices`
+
+<img width="797" height="585" alt="{BE6CFFF7-D914-44F4-868C-BAAA996080D2}" src="https://github.com/user-attachments/assets/79f08ee5-48ac-4406-9deb-07d8ebaafee6" />
+
+
+Connect cable to console port (also light blue) on router
+
+Power on switch (plug it in if not already running)
+Open Putty on Workstation
+Under Connection - Go to Serial and enter the following
+
+Serial Line to Connect: COM port from Step 2
+Bits per sec    :  9600 
+Data bits       :     8 
+Parity          :  none 
+Stop bits       :     1 
+Flow control    :  none
+Under Session - Select Serial and change the COM port to the # from Step 2:
+Click Open - Hit Enter and you should have access!
+
+3. Subnet for Foster is 192.168.3.0/24 
+
+Subnet for Skiff is 192.168.1.0/24
+
+4. Configure appropriate IP's on the router FastEthernet Interfaces
+
+5  Configure appropriate IP's on the Laptop and server (Use Bootable Kali - see below)*
+
+6. Ping server from laptop
 
 
 
-``` Router(config-if)#interface fastethernet 0/0
-Router(config-if)#ip address 192.168.3.1 255.255.255.0
-Router(config-if)#no shutdown
-Router(config-if)#exit
-Router(config)#interface fastethernet 0/1
-Router(config-if)#ip address 192.168.1.1 255.255.255.0
-Router(config-if)#no shutdown
-Router(config-if)#exit
-Router(config)#exit
-Router#
-%SYS-5-CONFIG_I: Configured from console by console
-copy running-config startup-config
-Destination filename [startup-config]? 
-Building configuration...
-[OK]
-```
+
