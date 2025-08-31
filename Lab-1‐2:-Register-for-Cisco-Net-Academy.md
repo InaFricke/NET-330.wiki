@@ -1,0 +1,1 @@
+If you want to have Packet Tracer on your personal computer, you can install Packet Tracer version 8.1.1.  Installers for Windows, Mac, and Linux can be found at: [Packet Tracer InstallersLinks to an external site.](https://drive.google.com/drive/folders/1ujHkRM_8r2dGSNQww2Csmjyk6Fvjx4IO?usp=sharing)
