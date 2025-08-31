@@ -56,15 +56,6 @@ Default Gateway: 192.168.1.1
 <img width="443" height="204" alt="{FC603B73-5BA4-4C01-8271-CD447EF2CF5C}" src="https://github.com/user-attachments/assets/7d6e9436-ffd6-4494-a888-944f3e91ca19" />
 
 
-cleared the router
-
-<img width="777" height="580" alt="{67B7B755-E6E0-4F81-BAD2-E66A5AAB2854}" src="https://github.com/user-attachments/assets/561ca297-78b1-43da-bffc-7a459127ac4a" />
-
-
-<img width="797" height="585" alt="{BE6CFFF7-D914-44F4-868C-BAAA996080D2}" src="https://github.com/user-attachments/assets/79f08ee5-48ac-4406-9deb-07d8ebaafee6" />
-
-device manager > view > show hidden devices
-
 ## Steps
 
 Make sure the router configuration is clear.
@@ -106,6 +97,21 @@ Subnet for Skiff is 192.168.1.0/24
 
 6. Ping server from laptop
 
+### Booting Classroom NUCS to Kali Linux
 
+Plug the USB Thumbdrive into the powered off workstation
+
+Hit the F10 key during the NUC Splash Screen
+
+From the Boot Menu – Select UEFI Vendor Product Code 2
+
+Select “Live System (amd64)” (first option) from the menu
+That will take you into a Live Kali Linux desktop
+
+If needed:
+
+Username: kali
+
+Password: kali
 
 
