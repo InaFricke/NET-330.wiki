@@ -4,15 +4,15 @@
 
 Start with the biggest networks (bottom to top)
 
-| VLAN | VLAN_NAME | Hosts Needed | Network Address | CIDR | Netmask | Router Address | Broadcast Address |
-|------|-----------|--------------|-----------------|------|---------|----------------|-------------------|
-| 200 | StuWireless | 900 |  |  |  |  |  |
-| 210 | FSWireless | 650 |  |  |  |  |  |
-| 110 | Student | 450 |  |  |  |  |  |
-| 1 | Management | 250 |  |  |  |  |  |
-| 100 | FacStaff | 200 |  |  |  |  |  |
-| 130 | StuLab1 | 35 |  |  |  |  |  |
-| 140 | StuLab2 | 35 |  |  |  |  |  |
+VLAN ID | VLAN Name | Host Count | Network | Router/Gateway | Broadcast
+-- | -- | -- | -- | -- | --
+200 | StuWireless | 900 | 10.29.0.0/22 | 10.29.0.1 | 10.29.3.255
+210 | FSWireless | 650 | 10.29.4.0/22 | 10.29.4.1 | 10.29.7.255
+110 | Student | 450 | 10.29.8.0/23 | 10.29.8.1 | 10.29.9.255
+250 | Management | 25 | 10.29.10.0/24 | 10.29.10.1 | 10.29.10.255
+100 | FacStaff | 200 | 10.29.11.0/24 | 10.29.11.1 | 10.29.11.255
+130 | StuLab1 | 35 | 10.29.12.0/26 | 10.29.12.1 | 10.29.12.63
+140 | StuLab2 | 35 | 10.29.12.64/26 | 10.29.12.65 | 10.29.12.127
 
 ### Start Building Network in Packet Tracer
 
