@@ -49,6 +49,20 @@ West-02: 100, 110, 140
 `switchport access vlan 140`
 
 #### End user device configuration
-####
+
+Assign FacStaff PC's IP's from VLAN 100 (make sure netmask and gateway are correct)
+
+
+Assign Student PC's IP's from VLAN 110
+
+
+Assign Lab PC's appropriate IP's
+
+#### Connect devices
+
+1. Verification that Step 1 is complete:
+
+Ping devices on same vlan and same switch
+Not able to ping different vlans or different switch
 
 
