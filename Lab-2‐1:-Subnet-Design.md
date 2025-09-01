@@ -16,4 +16,35 @@ VLAN ID | VLAN Name | Host Count | Network | Router/Gateway | Broadcast
 
 ### Start Building Network in Packet Tracer
 
+#### Edge configuration
+
+1. Add VLANs to the vlan database
+
+<img width="729" height="690" alt="{87CC1101-2A79-4491-8583-E71CEFEDAF9E}" src="https://github.com/user-attachments/assets/f44514b2-743b-493a-a5e9-604e2bd54034" />
+
+East-01: 100, 110
+East-02: 100, 110, 130
+West-01: 100, 110
+West-02: 100, 110, 140
+
+2. check using `show run` in CLI exit config mode
+
+#### ALL
+`interface range FastEthernet 0/13-20`
+`switchport access vlan 110`
+
+`interface range FastEthernet 0/4-12`
+`switchport access vlan 100`
+
+#### East-02 
+`interface range FastEthernet 0/21-24`
+`switchport access vlan 130`
+
+#### West-02
+`interface range FastEthernet 0/21-24`
+`switchport access vlan 140`
+
+#### End user device configuration
+####
+
 
