@@ -115,3 +115,5 @@ Username: kali
 Password: kali
 
 
+SCREENSHOT OF PING:
+<img width="1656" height="1290" alt="image" src="https://github.com/user-attachments/assets/f30bdee5-b11b-46b3-95fe-37d38db2eff2" />
