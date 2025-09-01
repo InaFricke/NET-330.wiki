@@ -60,9 +60,32 @@ Assign Lab PC's appropriate IP's
 
 #### Connect devices
 
+Copper cross over for the CORE switches. Copper straight through.  
+
 1. Verification that Step 1 is complete:
 
 Ping devices on same vlan and same switch
 Not able to ping different vlans or different switch
 
 
+#### Configure Trunking
+
+1. Add all the vlans to VLAN data base the core switches
+
+100 FACStaff
+110 Student
+130 Lab1
+140 Lab2
+
+2. Connect the cables
+
+3. On the Ethernet ports you used to connect, change it from acsess to trunk
+
+<img width="694" height="342" alt="{3C52000B-7364-40EA-9FD0-DEB8D6D0F690}" src="https://github.com/user-attachments/assets/5869313a-2245-403d-b6e4-008642ac0ef0" />
+
+#### Enable Routing
+Use the router # in the chart 
+
+VLANs 100
+ip address 10.25.100.1 255.255.255.0
+,110,130, 140
