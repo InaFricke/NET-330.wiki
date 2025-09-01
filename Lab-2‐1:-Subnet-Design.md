@@ -31,17 +31,21 @@ West-02: 100, 110, 140
 
 #### ALL
 `interface range FastEthernet 0/13-20`
+
 `switchport access vlan 110`
 
 `interface range FastEthernet 0/4-12`
+
 `switchport access vlan 100`
 
 #### East-02 
 `interface range FastEthernet 0/21-24`
+
 `switchport access vlan 130`
 
 #### West-02
 `interface range FastEthernet 0/21-24`
+
 `switchport access vlan 140`
 
 #### End user device configuration
