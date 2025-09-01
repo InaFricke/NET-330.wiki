@@ -86,6 +86,17 @@ Not able to ping different vlans or different switch
 #### Enable Routing
 Use the router # in the chart 
 
-VLANs 100
-ip address 10.25.100.1 255.255.255.0
-,110,130, 140
+''' sh
+interface vlan 100
+ip address 10.29.11.1 255.255.255.0
+
+interface vlan 110
+ip address 10.29.8.1 255.255.254.0
+
+interface vlan 130
+ip address 10.29.11.1 255.255.255.192
+
+interface vlan 140
+ip address 10.29.12.65 255.255.255.192
+
+```
