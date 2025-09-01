@@ -94,7 +94,7 @@ interface vlan 110
 ip address 10.29.8.1 255.255.254.0
 
 interface vlan 130
-ip address 10.29.11.1 255.255.255.192
+ip address 10.29.12.1 255.255.255.192
 
 interface vlan 140
 ip address 10.29.12.65 255.255.255.192
