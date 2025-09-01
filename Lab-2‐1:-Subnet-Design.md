@@ -86,7 +86,7 @@ Not able to ping different vlans or different switch
 #### Enable Routing
 Use the router # in the chart 
 
-''' sh
+```
 interface vlan 100
 ip address 10.29.11.1 255.255.255.0
 
