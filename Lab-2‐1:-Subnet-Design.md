@@ -100,5 +100,14 @@ interface vlan 140
 ip address 10.29.12.65 255.255.255.192
 
 ```
+## Troubleshooting
+
+Helpfull commands:
+
+ `ena`
+
+`show run`
+
+1. Add default gateways that match VLANs
 
 <img width="395" height="115" alt="{31965997-7AB9-4BA5-B6FA-878360896DF6}" src="https://github.com/user-attachments/assets/cfb06ccb-5c1f-4f04-956f-c140db97aefa" />
