@@ -111,3 +111,11 @@ Helpfull commands:
 1. Add default gateways that match VLANs
 
 <img width="395" height="115" alt="{31965997-7AB9-4BA5-B6FA-878360896DF6}" src="https://github.com/user-attachments/assets/cfb06ccb-5c1f-4f04-956f-c140db97aefa" />
+
+2. Remove the added stuff on the edge layer (should only be on the cor layer) 
+
+<img width="303" height="168" alt="{0F643BDD-76ED-48D0-B64B-D1B4F52A23CD}" src="https://github.com/user-attachments/assets/e856ed85-682e-4d2b-a75a-1a10b20b8aaf" />
+
+<img width="467" height="105" alt="{79EDD563-10E4-463B-97B2-EACF7F48EC1C}" src="https://github.com/user-attachments/assets/7219fe3f-8bd3-497e-bf9a-98295d8f1f13" />
+
+<img width="159" height="176" alt="{2DB0D69D-6733-4178-9338-ACD0A0A898EB}" src="https://github.com/user-attachments/assets/676d6200-0bee-467a-a73a-2ce1bb734bd3" />
