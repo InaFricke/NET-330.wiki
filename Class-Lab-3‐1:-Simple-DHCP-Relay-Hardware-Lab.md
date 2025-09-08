@@ -17,3 +17,21 @@
 2. Use ethernet cables to connect gear use Ethernet ports on the 1841 (and not the Serial ports)
 
 3. Download putty / open putty
+
+4. Under Connection - Go to Serial and enter the following
+```sh
+Serial Line to Connect: COM port from Step 2
+Bits per sec    :  9600 
+Data bits       :     8 
+Parity          :  none 
+Stop bits       :     1 
+Flow control    :  none
+Under Session - Select Serial and change the COM port to the # from Step 2:
+Click Open 
+```
+
+<img width="491" height="458" alt="{0E526A9C-0875-4D63-B613-6B2F10B99AA5}" src="https://github.com/user-attachments/assets/5f66e719-0034-4891-8b46-67d563982d86" />
+
+<img width="439" height="442" alt="{69041455-05A4-462E-A525-67A906DCB76A}" src="https://github.com/user-attachments/assets/07fae85d-0842-4e93-a662-bb7f338c6c7f" />
+
+4. 
