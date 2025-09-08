@@ -34,4 +34,21 @@ Click Open
 
 <img width="439" height="442" alt="{69041455-05A4-462E-A525-67A906DCB76A}" src="https://github.com/user-attachments/assets/07fae85d-0842-4e93-a662-bb7f338c6c7f" />
 
-4. 
+4. Configure router
+
+```sh
+   Router> enable
+   Router# configure terminal
+   Router(config)# interface fastethernet0/0
+   Router(config-if)# ip address 192.168.3.1 255.255.255.0
+   Router(config-if)# no shutdown
+   Router(config-if)# exit
+   Router(config)# interface fastethernet0/1
+   Router(config-if)# ip address 192.168.1.1 255.255.255.0
+   Router(config-if)# no shutdown
+   Router(config-if)# exit
+   Router(config)# exit
+```
+
+
+
