@@ -50,5 +50,33 @@ Click Open
    Router(config)# exit
 ```
 
+5. `show run` space down until you find it
 
+6. You will Use Bootable Kali Thumbdrives for Foster Laptop and Skiff Server - but do not connect them to switches yet!
 
+#### Set-up DHCP on Skiff Server (live Kali)
+
+1. Leave the Skiff/Kali Live system on the Ireland Network (make sure you have Internet Access)
+
+2. Open a terminal and add `sudo apt update`
+
+3. Install isc dhcp server `sudo apt install isc-dhcp-server`
+
+4. Disconnect Skiff/Kali NUC from Ireland network and connect to your Skiff Switch
+
+5. 
+
+8. Update Cisco router with "ip helper-address" on the Foster interface using the ip address of the DHCP server (e.g. 192.168.1.100)
+
+`ip helper-address 192.168.1.100`
+
+Router(config)#interface fastethernet0/0
+Router(config-if)#ip helper-address 192.168.1.100
+
+### Getting DHCP to work for Foster laptop
+
+1. Make sure its on DHCP for ip addressing
+
+2. Set Foster laptop to DHCP and obtain address and IP config
+
+3. If it works, you should be able to ping the Skiff server
