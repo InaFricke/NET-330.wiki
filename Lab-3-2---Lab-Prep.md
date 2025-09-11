@@ -32,9 +32,6 @@ East-Core-Switch(config-if)# no shutdown
 
 6. Check connectivity
 
-<img width="1688" height="1176" alt="image" src="https://github.com/user-attachments/assets/53136379-3ad4-49e7-bcb7-53cd67588f1f" />
-
-
-
+<img width="1348" height="902" alt="image" src="https://github.com/user-attachments/assets/085d3868-fd3f-4c17-88d6-7870ee928a7f" />
 
 
