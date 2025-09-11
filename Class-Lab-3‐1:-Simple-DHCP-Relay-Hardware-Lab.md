@@ -64,19 +64,32 @@ Click Open
 
 4. Disconnect Skiff/Kali NUC from Ireland network and connect to your Skiff Switch
 
-5. 
+# GROUP MEMBERS STEPS
 
 8. Update Cisco router with "ip helper-address" on the Foster interface using the ip address of the DHCP server (e.g. 192.168.1.100)
 
 `ip helper-address 192.168.1.100`
 
+```
 Router(config)#interface fastethernet0/0
 Router(config-if)#ip helper-address 192.168.1.100
+```
 
 ### Getting DHCP to work for Foster laptop
 
-1. Make sure its on DHCP for ip addressing
+1. Make sure it's on DHCP for IP addressing
 
 2. Set Foster laptop to DHCP and obtain address and IP config
 
 3. If it works, you should be able to ping the Skiff server
+
+## Deliverables
+
+#### screenshot of "ip addr" command on Foster laptop showing the DHCP assignment
+
+<img width="2012" height="1198" alt="image" src="https://github.com/user-attachments/assets/1852493b-9952-4897-90e9-a99544916247" />
+
+
+#### screenshot of the contents of "/var/lib/dhcp/dhcpd.leases" on skiff server showing DHCP lease
+
+<img width="1044" height="1348" alt="image" src="https://github.com/user-attachments/assets/c9a2a260-0755-4199-b704-2b94f8fb4803" />
