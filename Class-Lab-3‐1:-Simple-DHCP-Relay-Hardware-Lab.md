@@ -64,7 +64,86 @@ Click Open
 
 4. Disconnect Skiff/Kali NUC from Ireland network and connect to your Skiff Switch
 
+
+***
+
 # GROUP MEMBERS STEPS
+
+
+1. Leave the Skiff/Kali Live system on the Ireland Network (make sure you have Internet Access)
+Open a terminal and update:
+
+`sudo apt update`
+
+2. Install isc dhcp server:
+
+`sudo apt install isc-dhcp-server -y`
+
+Disconnect Skiff/Kali NUC from Ireland network and connect to your Skiff Switch Configure default interface
+Edit:
+
+`sudo nano /etc/default/isc-dhcp-server`
+
+Set:
+
+INTERFACESv4="eth0"
+(replace eth0 with your NIC if different)
+
+#### Configure DHCP subnets
+
+Edit: sudo nano /etc/dhcp/dhcpd.conf
+
+Append:
+
+``` sh 
+
+subnet 192.168.1.0 netmask 255.255.255.0 {
+  range 192.168.1.200 192.168.1.205;
+  option routers 192.168.1.1;
+}
+
+subnet 192.168.3.0 netmask 255.255.255.0 {
+  range 192.168.3.200 192.168.3.205;
+  option routers 192.168.3.1;
+}
+
+```
+
+Assign static IP to server
+
+```
+sudo ip addr flush dev eth0
+sudo ip addr add 192.168.1.100/24 dev eth0
+sudo ip link set eth0 up
+ip addr show eth0
+
+```
+Expected:
+
+`inet 192.168.1.100/24 brd 192.168.1.255 scope global eth0`
+
+Restart DHCP service
+
+```
+sudo systemctl restart isc-dhcp-server
+sudo systemctl status isc-dhcp-server
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+***
+
 
 8. Update Cisco router with "ip helper-address" on the Foster interface using the ip address of the DHCP server (e.g. 192.168.1.100)
 
