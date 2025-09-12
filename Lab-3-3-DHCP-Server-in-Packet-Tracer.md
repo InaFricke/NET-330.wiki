@@ -1,5 +1,11 @@
 # Lab 3-3 DHCP Server in Packet Tracer
 
+It's working on everything on the east switch. I am not sure if the West is supposed to work.
+
+* TURN DHCP SERVICES ON!!!!! 
+
+* USE THE ROUTER'S IP, NOT THE DEFAULT GATEWAY AS THE HELPER ADDRESS
+
 VLAN ID | VLAN Name | Host Count | Network | Router/Gateway | Broadcast
 -- | -- | -- | -- | -- | --
 200 | StuWireless | 900 | 10.29.0.0/22 | 10.29.0.1 | 10.29.3.255
@@ -36,7 +42,9 @@ Subnet Mask for that VLAN- get this correct!
 Maximum Users - set this close to the requirements in your Subnet Table
 TFTP leave at 0.0.0.0
 
-<img width="505" height="206" alt="image" src="https://github.com/user-attachments/assets/94feebb7-7692-4ac7-bc9c-4b7570bb7a98" />
+<img width="1002" height="434" alt="image" src="https://github.com/user-attachments/assets/5653b1df-d92e-45fd-96a1-e81496967b2c" />
+
+
 
 ### Test DHCP
 
