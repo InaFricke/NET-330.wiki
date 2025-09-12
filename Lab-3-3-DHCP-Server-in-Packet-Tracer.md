@@ -50,6 +50,12 @@ TFTP leave at 0.0.0.0
 
 2. To get DHCP broadcasts from your user VLANs (100, 110, 130, 140), you need to tell the router to forward them to your DHCP server.
 This is done with the "ip helper-address" vlan interface configuration
-On East-Core-Switch, go into the interface configuration for FacStaff VLAN 100 (config t, interface vlan 100)
-Use "ip helper-address" to provide the IP address of the DHCP server
-Repeat steps for each user vlan
+On East-Core-Switch
+
+`config`
+
+`interface vlan100`
+
+`ip helper-address 10.29.10.2`
+
+<img width="278" height="209" alt="image" src="https://github.com/user-attachments/assets/a2369105-8323-4519-8933-94a086b8b649" />
