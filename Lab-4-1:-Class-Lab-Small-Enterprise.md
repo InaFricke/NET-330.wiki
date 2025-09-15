@@ -17,35 +17,77 @@ Each group will need:
 
 ## Major Steps
 
-1. You may need to remove the current config on switches from prior labs, To delete the current config, the command is “write erase”
-Then “reload” to reboot switch
+1. Reset Startup to default (when you plug it in hold mode down for 16 seconds you should see switch somthing on putty
 
-NOTE: This will not delete the VLAN database so you may need to clean that up with vlan commands
-``` sh
-enable
-write erase
-reload
+* From putty press ctrl-break while router stats booting
 
-```
+* at rommon prompt type `confreg 0x2142`
+
+* at rommon prompt type `reset` to restart the router
+
+* When the router offers to go through setup type no
+
+* at Router> prompt type `enable` to enter the privileged enable mode.
+
+* at Router# prompt type `copy running-config startup-config`
+
+* at Router# prompt type `config t`
+
+* at the config prompt type `config-register 0x2102`
+
+* type `exit` to leave config mode
+
+* type `write memory` to create a configuration
+
+* type `reload` to reload
+
 
 2. Configure your group’s MLS (MultiLayer Switch)
 
 Set hostname to proper name: Central-MLS
 
-<img width="573" height="212" alt="{522363CB-78CE-40A8-BBB3-227F30A10D58}" src="https://github.com/user-attachments/assets/988580c1-efe1-4d78-ad6e-3bcb42594909" />
+
+## Central Clinic PC
+
+1. Plug in USB
+
+2. Poweroff
+
+3. Press enter when it gets to the kali bootable
+
+4. Advanced network configuration
+
+5. Wired connection 1
+
+6. Manual, IPv4 
+
+`192.168.20.2` IP
+`24` Netmask
+`192.168.29.1` Gateway
+
+7. `systemctl restart NetworkManager`
+
+8. Ip addr
 
 
-Set layer 3 (ip routing): 
+## Central Admin PC
 
-Define appropriate VLANs (no GUI - so need to do from CLI):
+1. Plug in USB
 
+2. Poweroff
 
+3. Press enter when it gets to the kali bootable
 
-Create appropriate VLAN interfaces to act as the default gateway for the Distribution Area VLANs
-Configure trunk ports to the edge switches
-Before setting switchport trunk mode, you need to configure the “encapsulation” 
-On each trunk port, “switchport trunk encapsulation dot1q”
-This defines how the packets are “tagged”
-Save Configuration
+4. Advanced network configuration
 
+5. Wired connection 1
 
+6. Manual, IPv4 
+
+`192.168.21.2` IP
+`24` Netmask
+`192.168.21.1` Gateway
+
+7. `systemctl restart NetworkManager`
+
+8. Ip addr
