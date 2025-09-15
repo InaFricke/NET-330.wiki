@@ -21,15 +21,26 @@ Each group will need:
 Then “reload” to reboot switch
 
 NOTE: This will not delete the VLAN database so you may need to clean that up with vlan commands
+``` sh
+enable
+write erase
+reload
 
+```
 
 2. Configure your group’s MLS (MultiLayer Switch)
 
-Set hostname to proper name (e.g. “hostname West-MLS”)
+Set hostname to proper name: Central-MLS
 
-Needs layer 3 (ip routing)
+<img width="573" height="212" alt="{522363CB-78CE-40A8-BBB3-227F30A10D58}" src="https://github.com/user-attachments/assets/988580c1-efe1-4d78-ad6e-3bcb42594909" />
 
-Define appropriate VLANs (no GUI - so need to do from CLI)
+
+Set layer 3 (ip routing): 
+
+Define appropriate VLANs (no GUI - so need to do from CLI):
+
+
+
 Create appropriate VLAN interfaces to act as the default gateway for the Distribution Area VLANs
 Configure trunk ports to the edge switches
 Before setting switchport trunk mode, you need to configure the “encapsulation” 
