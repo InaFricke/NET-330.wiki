@@ -148,5 +148,25 @@ Central Clinic is able to ping the default gateway.
 
 <img width="484" height="608" alt="image" src="https://github.com/user-attachments/assets/5720f2f9-9a6f-4dcb-810f-4849b6784d8b" />
 
+Clinic can ping Admin
+
+<img width="328" height="364" alt="image" src="https://github.com/user-attachments/assets/19a0a8e2-88f8-43e5-98a7-50f1b4d5cd6a" />
+
+Admin can ping Clinic
+
+<img width="309" height="367" alt="image" src="https://github.com/user-attachments/assets/9b451206-d294-40a2-a22c-fe553ea01e4b" />
+
+
+
+***
+
+They could not ping, I discovered the default gateway (clinic) had a typo, fixed it, and everything works
+
+On all switches, I ran this to check
+
+```
+show interfaces trunk
+show vlan brief
+```
 
 
