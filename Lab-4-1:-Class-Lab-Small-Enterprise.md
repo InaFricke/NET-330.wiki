@@ -91,3 +91,62 @@ Set hostname to proper name: Central-MLS
 7. `systemctl restart NetworkManager`
 
 8. Ip addr
+
+
+***
+
+# Packet tracer 4-1
+
+I used 3650 MLS for all of the switches as expected in the Hardware lab.
+With the 3650 switches you do not need to use the “switchport trunk encapsulation dot1q”
+command as you would on the 2960 switches.
+
+### Central-MLS
+
+1.
+
+<img width="318" height="218" alt="image" src="https://github.com/user-attachments/assets/d5711bab-8206-40f1-8a1f-f4c897421522" />
+
+2. Connect the MLS with North and South using a copper crossover cable. 
+
+north: gig0/1 - gig0/1
+
+south: gig0/2 - gig0/1
+
+3. Switch from trunk to access
+
+<img width="439" height="198" alt="image" src="https://github.com/user-attachments/assets/fdfb2ce6-104b-46a7-ae19-9f3406465f46" />
+
+### North Central
+
+1. Go through the CLI and on Gig0/2 set the access port to 200 (CentralClinic)
+
+2. Follow step one below with North central as the Hostname
+
+### South Central
+
+1. 
+``` sh
+Switch(config-if)#hostname SoutCentralSwitch
+SoutCentralSwitch(config)#vlan 200
+SoutCentralSwitch(config-vlan)#nanname CentralClinic
+SoutCentralSwitch(config-vlan)#vlan 210
+SoutCentralSwitch(config-vlan)#name CentralAdmin
+
+```
+
+2. Go through the CLI and on Gig0/2 set the access port to 210 (CentralAdmin)
+
+
+## Deliverables
+
+Central Admin is able to ping the default gateway.
+
+<img width="386" height="483" alt="image" src="https://github.com/user-attachments/assets/de1ff38d-0b50-469d-9b6e-dcfa0a96ca91" />
+
+Central Clinic is able to ping the default gateway.
+
+<img width="484" height="608" alt="image" src="https://github.com/user-attachments/assets/5720f2f9-9a6f-4dcb-810f-4849b6784d8b" />
+
+
+
