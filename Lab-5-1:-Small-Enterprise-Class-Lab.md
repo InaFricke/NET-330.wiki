@@ -12,9 +12,7 @@
 
 # Design
 
-1. IP address and Subnet scheme
-
-10.12.0.0/8
+### Subnet Table 10.12.0.0/8
 
 | IPs Needed | VLAN Name | VLAN ID | Network Address | Subnet Mask | Host Range | Default Gateway | DHCP Pool Range |
 |------------|-----------|---------|-----------------|-------------|------------|-----------------|-----------------|
@@ -23,3 +21,14 @@
 | 300 | Visitor | 30 | 10.12.4.0 | 255.255.254.0 | 10.12.4.1-10.12.5.254 | 10.12.4.1 | 10.12.4.10-10.12.5.240 |
 | 150 | Counseling | 40 | 10.12.6.0 | 255.255.255.0  | 10.12.6.1-10.12.6.254 | 10.12.6.1 | 10.12.6.10 - 10.12.6.240 |
 | 150 | Default | 1 | 10.12.7.0 | 255.255.255.0  | 10.12.7.1-10.12.7.254| 10.12.7.1 | 10.12.7.10-10.12.7.240 |
+
+
+### Packet Tracer workspace
+
+<img width="1210" height="1047" alt="{48A29BBA-7C94-4A65-ADFB-9DDECD5911AE}" src="https://github.com/user-attachments/assets/28d0a595-5f6c-44fc-918b-351f06a0f883" />
+
+# Build
+
+1. Hospital router
+
+
