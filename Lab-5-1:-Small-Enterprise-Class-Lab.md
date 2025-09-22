@@ -48,6 +48,70 @@ Switch(config-if)#ip address 10.12.0.1 255.255.254.0
 Switch(config-if)#no shutdown
 Switch(config-if)#exit
 ```
+
+Turn on trunk ports gig1 and gig0 and eth0
+
+2. North-Core and South-Core
+
+``` sh
+enable
 configure terminal
-ip routing
+
+vlan 10
+name Office
+exit
+
+vlan 20
+name Clinic
+exit
+
+vlan 30
+name Visitor
+exit
+
+vlan 40
+name Counseling
+exit
+
+```
+
+Turn on trunk ports On FastEthernet0/2 for north and south core
+
+
+
+3. North Wing switch
+
+* Add vlans like above
+
+```sh
+hostname NorthWing-Switch
+
+Switch(config)#interface fa0/1
+Switch(config-if)#switchport mode trunk
+Switch(config-if)#switchport trunk allowed vlan 1,10,20,30,40
+Switch(config-if)#exit
+
+! Configure VLAN assignments for Clinic (6 ports)
+Switch(config)#interface range fa0/2- fa0/7
+Switch(config-if-range)#switchport mode access
+Switch(config-if-range)#switchport access vlan 20
+Switch(config-if-range)#exit
+
+! Configure VLAN assignments for Visitor (4 ports)
+Switch(config)#interface range fa0/8 - fa0/11
+Switch(config-if-range)#switchport mode access
+Switch(config-if-range)#switchport access vlan 30
+Switch(config-if-range)#exit
+
+! Configure VLAN assignments for Office (6 ports)
+Switch(config)#interface range fa0/12 - fa0/17
+Switch(config-if-range)#switchport mode access
+Switch(config-if-range)#switchport access vlan 10
+Switch(config-if-range)#exit
+
+Switch#show vlan brief
+
+```
+<img width="588" height="254" alt="{07B87A6C-DCE7-45EC-AE46-F87227130B0D}" src="https://github.com/user-attachments/assets/525859b7-36e2-474b-9969-5d6c02438310" />
+
 
