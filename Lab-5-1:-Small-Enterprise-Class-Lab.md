@@ -31,4 +31,6 @@
 
 1. Hospital router
 
+configure terminal
+ip routing
 
