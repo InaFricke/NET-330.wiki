@@ -1,9 +1,24 @@
-Welcome to the NET-330 wiki!
+# Week 1
+[[ Lab 1‐1: Simple Network Hardware lab ]]
 
-[[Lab 3-2 - Lab Prep]]
+[[ Lab 1‐2: Register for Cisco Net Academy ]]
 
-[[Lab 3-3 DHCP Server in Packet Tracer]]
+[[ Lab 1‐3: Packet Tracer Review‐Class Lab ]]
 
-## Week 4
+# Week 2 
+
+[[ Lab 2‐1: Subnet Design ]]
+
+# Week 3 
+
+[[ Lab 3-2 Lab Prep ]]
+
+[[Lab 3 3 DHCP Server in Packet Tracer]]
+
+# Week 4
 
 [[Lab 4-1: Class Lab Small Enterprise]]
+
+# Week 5 
+
+[[Lab 5-1: Small Enterprise-Class Lab]]
