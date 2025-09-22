@@ -31,6 +31,23 @@
 
 1. Hospital router
 
+Create vlans: Do the following for all vlans 10-40
+
+```sh
+Switch(config)#vlan 10
+Switch(config-vlan)#name Office
+Switch(config-vlan)#exit
+```
+
+
+Assign IP Addresses to VLAN Interfaces: Do the following for all vlans 10-40 and 1
+
+```sh
+Switch(config)#interface vlan 10
+Switch(config-if)#ip address 10.12.0.1 255.255.254.0
+Switch(config-if)#no shutdown
+Switch(config-if)#exit
+```
 configure terminal
 ip routing
 
