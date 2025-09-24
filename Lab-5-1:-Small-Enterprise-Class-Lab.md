@@ -141,6 +141,18 @@ Services > DHCP > Service check `on`
 
 <img width="1066" height="641" alt="{E4561AB4-16CE-4CDB-922F-E6BC73A42E0B}" src="https://github.com/user-attachments/assets/1d283589-f33a-4868-91bf-c4337e456483" />
 
-SCREENSHOT: North PC pinging South PC
+## SCREENSHOT: North PC pinging South PC
 
 <img width="934" height="1157" alt="{6112C244-C782-4E58-9AC9-EF6FABF7093F}" src="https://github.com/user-attachments/assets/766f62b5-d7a0-4254-930c-23b50a15765a" />
+
+### Configure DNS
+
+DNS server IP: 10.12.7.4
+Connect to Data-Center-Core
+Enable DNS services
+Create A Records for your two servers:
+ns.station-number-word.com (e.g. ns.twelve.com)
+dhcp.station-number-word.com (e.g. dhcp.twelve.com)
+Update DHCP server to assign DNS server to clients
+Verify that clients can resolve server IP's
+SUBMIT: Screenshot of successful DNS resolution
