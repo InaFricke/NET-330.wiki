@@ -147,12 +147,26 @@ Services > DHCP > Service check `on`
 
 ### Configure DNS
 
-DNS server IP: 10.12.7.4
-Connect to Data-Center-Core
-Enable DNS services
+* DNS server IP: 10.12.7.4 DGW:10.12.7.1
+
+* Connect to Data-Center-Core (trunk port)
+
+* Enable DNS services
+
 Create A Records for your two servers:
-ns.station-number-word.com (e.g. ns.twelve.com)
-dhcp.station-number-word.com (e.g. dhcp.twelve.com)
+
+* dns.twelve.com 
+
+* dhcp.twelve.com 
+
+<img width="540" height="355" alt="image" src="https://github.com/user-attachments/assets/f7e54f36-200c-4872-8ae7-724e4526057c" />
+
 Update DHCP server to assign DNS server to clients
+
+<img width="506" height="225" alt="image" src="https://github.com/user-attachments/assets/62cba3b1-dcb6-4fa8-b9ae-b866238938ba" />
+
 Verify that clients can resolve server IP's
 SUBMIT: Screenshot of successful DNS resolution
+
+<img width="510" height="687" alt="image" src="https://github.com/user-attachments/assets/790b60bb-57b7-461c-bf7c-e208b6438502" />
+
