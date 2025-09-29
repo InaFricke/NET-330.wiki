@@ -78,3 +78,8 @@ R1(config)# `access-list 1 permit 192.168.0.0 0.0.0.255`
 
 R1(config)# `ip nat inside source list 1 pool test overload`
 
+# Submit Screenshot of IP NAT Table
+
+<img width="543" height="90" alt="{AED8C687-28C2-4339-81BB-326809E0763F}" src="https://github.com/user-attachments/assets/7058aee9-4418-4368-8f6f-024fb671ee40" />
+
+
