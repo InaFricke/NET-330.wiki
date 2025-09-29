@@ -23,3 +23,13 @@ SUBNET Info:
 | PC-PT (Foster PC2) | 192.168.3.0/24 (Foster) | 192.168.3.12 | 192.168.3.1 | 255.255.255.0 |
 | PC-PT (Skiff PC1) | 192.168.1.0/24 (Skiff) | 192.168.1.11 | 192.168.1.1 | 255.255.255.0 |
 | PC-PT (Skiff PC2) | 192.168.1.0/24 (Skiff) | 192.168.1.12 | 192.168.1.1 | 255.255.255.0 |
+
+### Configure PAT on CC Border Router so that Foster and Skiff PC's can ping the BT server.
+
+Remember: Foster and Skiff are using private IP addresses (192.168....) - so they can use a shared public IP to access Internet services (such as the Burlington Telecom Server)
+Must demonstrate that NAT is working by showing ip nat translation table.  You will need to ping the server from CC pc's to generate entries in the table
+
+Hint: access lists can have more than one network in them - just enter a "access-list 1 permit..." line for each network that is allowed (Skiff and Foster)
+
+Remember: make sure to use an IP from the Champlain Public Network as the PAT pool address
+Use Lab 6-2 as a reference for the configuration
