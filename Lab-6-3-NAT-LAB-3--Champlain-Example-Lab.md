@@ -13,7 +13,6 @@ notes: turn on routers they are in no shutdown mode
 ### IP addressing
 
 SUBNET Info:
-```sh 
 
 | Device | Subnet | IP Address | Default Gateway | Subnet Mask |
 |--------|--------|------------|-----------------|-------------|
@@ -24,6 +23,3 @@ SUBNET Info:
 | PC-PT (Foster PC2) | 192.168.3.0/24 (Foster) | 192.168.3.3 | 192.168.3.1 | 255.255.255.0 |
 | PC-PT (Skiff PC1) | 192.168.1.0/24 (Skiff) | 192.168.1.2 | 192.168.1.1 | 255.255.255.0 |
 | PC-PT (Skiff PC2) | 192.168.1.0/24 (Skiff) | 192.168.1.3 | 192.168.1.1 | 255.255.255.0 |
-
-
-```
