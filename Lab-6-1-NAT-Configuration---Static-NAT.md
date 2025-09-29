@@ -53,9 +53,37 @@ R0(config-if)#exit
 ### Configure routing
 
 #### R1
+
 ` ip route 30.0.0.0 255.0.0.0 20.0.0.1`
+
 #### R0
 
 ` ip route 50.0.0.0 255.0.0.0 20.0.0.2 `
 
 <img width="452" height="387" alt="{04200F28-67DC-469E-A2FC-C70D15AB03AD}" src="https://github.com/user-attachments/assets/451fcc58-c392-4069-a4ed-fe29c2884b6d" />
+
+Test ping connectivity: From the PC's, test connectivity by pinging the router address of 20.0.0.1 and 30.0.0.1 (Ping to 10.0.0.2 should fail)
+
+
+### Configure Static NAT on Router 1
+
+1. Define "Inside" and "Outside" on your NAT interfaces:
+
+```sh
+R1(config)#interface fastEthernet 0/0
+R1(config-if)#ip nat inside
+R1(config-if)#exit
+R1(config)#interface serial 0/0/0
+R1(config-if)#ip nat outside
+R1(config-if)#exit
+```
+2. Create the static rule
+
+``` R1(config)#ip nat inside source static 10.0.0.2 50.0.0.1 ```
+
+You should now be able to ping the web server using it's NAT address of 50.0.0.1
+
+# Submit Screenshot of the PC successfully viewing the page at 50.0.0.1
+
+<img width="713" height="293" alt="{8E0A7445-23E3-4565-90E0-C2539DFC2911}" src="https://github.com/user-attachments/assets/67a7cbcc-d76b-4bfb-8d33-fdc2de0b69c7" />
+
