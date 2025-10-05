@@ -78,3 +78,34 @@ access-list 1 permit 192.168.1.0 0.0.0.255
 <img width="394" height="90" alt="image" src="https://github.com/user-attachments/assets/62368b7a-7814-4461-a0c0-b3aae2a4d179" />
 
 
+***
+
+### Configure Static NAT on Border Router so that BT Server can access the Ireland Pub Web Server
+
+Map the Pub Web Server's private IP (192.168.7.12) to a public IP from 219.93.144.0/24.
+Choose an available public IP:
+
+219.93.144.1 = CC Border Router (already used)
+219.93.144.2 = PAT Pool (already used)
+219.93.144.3 = Available! 
+
+1. Create the Static NAT Rule
+
+`ip nat inside source static 192.168.7.12 219.93.144.3`
+
+`write memory`
+
+2. `show ip nat translations`
+
+<img width="379" height="37" alt="image" src="https://github.com/user-attachments/assets/798d574f-4f57-47d9-82a0-1425b6d11a40" />
+
+### Confirm
+
+1. on BTS ping 219.93.144.3
+
+<img width="292" height="146" alt="image" src="https://github.com/user-attachments/assets/4dba3ead-8fea-409b-b8db-bce63e014c52" />
+
+2. Open the web browser on BTS and try to get to the Ireland Pub Web Server 
+ 
+<img width="717" height="470" alt="image" src="https://github.com/user-attachments/assets/e5fee320-34ab-448e-8617-782301601405" />
+
