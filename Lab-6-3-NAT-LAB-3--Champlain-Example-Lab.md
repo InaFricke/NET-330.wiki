@@ -31,5 +31,50 @@ Must demonstrate that NAT is working by showing ip nat translation table.  You w
 
 Hint: access lists can have more than one network in them - just enter a "access-list 1 permit..." line for each network that is allowed (Skiff and Foster)
 
-Remember: make sure to use an IP from the Champlain Public Network as the PAT pool address
-Use Lab 6-2 as a reference for the configuration
+***
+
+On CC Border Router
+
+```sh 
+FastEthernet0/0: 192.168.100.1 (Inside - connects to CC Core Switch/CC Backbone)
+FastEthernet0/1: 219.93.144.1 (Outside - connects toward BT Router)
+```
+
+1. Define inside and outside interfaces
+
+```sh
+CC-Border# configure terminal
+CC-Border(config)# interface FastEthernet0/0
+CC-Border(config-if)# ip nat inside
+CC-Border(config-if)# exit
+
+CC-Border(config)# interface FastEthernet0/1
+CC-Border(config-if)# ip nat outside
+CC-Border(config-if)# exit
+```
+
+2. Create the addresspool
+
+`ip nat pool CCPAT 219.93.144.2 219.93.144.2 netmask 255.255.255.0`
+
+3. Create Access-List
+
+```sh
+access-list 1 permit 192.168.3.0 0.0.0.255
+access-list 1 permit 192.168.1.0 0.0.0.255
+```
+
+4. Enable overload
+
+`ip nat inside source list 1 pool CCPAT overload`
+
+5. `exit` and `write memory`
+
+### Confirrm
+
+1. ping 153.104.18.2 from foster and skiff
+
+2. `show ip nat translations`
+<img width="394" height="90" alt="image" src="https://github.com/user-attachments/assets/62368b7a-7814-4461-a0c0-b3aae2a4d179" />
+
+
