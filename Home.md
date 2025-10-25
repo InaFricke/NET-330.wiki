@@ -34,3 +34,5 @@
 # Week 9
 
 [[9-1 Build-a-Network: Challenge 1]]
+
+[[ 9-2 Build a Network Challenge 2- BGP ]]
