@@ -30,3 +30,7 @@
 [[Lab 6-2 NAT Configuration - PAT]]
 
 [[Lab 6-3 NAT LAB 3- Champlain Example Lab]]
+
+# Week 9
+
+[[9-1 Build-a-Network: Challenge 1]]
