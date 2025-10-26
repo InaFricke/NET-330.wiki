@@ -232,12 +232,22 @@ exit
 <img width="1118" height="824" alt="image" src="https://github.com/user-attachments/assets/6140d8a7-80d3-41dd-98f4-84f81dfe9c10" />
 
 
-```sh enable
+```sh 
+
+enable
 configure terminal
 interface FastEthernet0/0
  no shutdown
  exit
 exit
+
+enable
+configure terminal
+interface FastEthernet0/0
+ ip address 10.200.24.1 255.255.255.0
+ exit
+exit
+
 ```
 <img width="425" height="81" alt="image" src="https://github.com/user-attachments/assets/dabd99c9-0ec4-4317-a94e-f596d2855eb5" />
 
@@ -247,3 +257,9 @@ exit
 show ip bgp summary
 show ip bgp
 show ip route
+
+
+***
+
+<img width="539" height="251" alt="image" src="https://github.com/user-attachments/assets/c946e403-ddad-43fb-93cf-097840d09915" />
+
