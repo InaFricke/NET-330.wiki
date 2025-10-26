@@ -227,6 +227,20 @@ router bgp 5132
 
 exit
 ```
+### Troubleshooting
+
+<img width="1118" height="824" alt="image" src="https://github.com/user-attachments/assets/6140d8a7-80d3-41dd-98f4-84f81dfe9c10" />
+
+
+```sh enable
+configure terminal
+interface FastEthernet0/0
+ no shutdown
+ exit
+exit
+```
+<img width="425" height="81" alt="image" src="https://github.com/user-attachments/assets/dabd99c9-0ec4-4317-a94e-f596d2855eb5" />
+
 
 **Verification Commands:**
 
