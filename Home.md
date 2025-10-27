@@ -31,6 +31,13 @@
 
 [[Lab 6-3 NAT LAB 3- Champlain Example Lab]]
 
+
+# Week 8
+
+[[Lab 8-1B OSPF PT Activity]]
+
+[[Assignment 8 -OSPF Authentication Assignment]]
+
 # Week 9
 
 [[9-1 Build-a-Network: Challenge 1]]
