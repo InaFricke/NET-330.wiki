@@ -1,6 +1,8 @@
 
 ### Configuring OSPF authentication: 
 
+https://www.letsconfig.com/how-to-configure-ospf-authentication/
+
 #### Border router 1
 
 ```sh
