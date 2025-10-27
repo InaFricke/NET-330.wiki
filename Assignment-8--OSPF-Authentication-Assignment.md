@@ -1,16 +1,63 @@
-1. Research OSPF authentication and submit the following:
 
-A paragraph in your own words on potential security issues related to OSPF if authentication is not used
+### Configuring OSPF authentication: 
 
-A paragraph in your own words on how OSPF authentication works and the most common methods 
+#### Border router 1
 
-2. Configuring OSPF authentication:  Using the Packet Tracer Network from the OSPF PT Lab:
+```sh
+ena
+configure terminal
+interface GigabitEthernet0/0
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 roxirules
+exit
+```
 
-Document in writing and submit the configuration required to set-up OSPF Authentication on Routers 1 through 4. List the specific configuration lines for each router.
+#### DataCenter Router 3
 
-Configure OSPF Authentication in the Packet Tracer file from the class lab. Submit the Packet Tracer file with OSPF Authentication in effect.
+```sh
+ena
+configure terminal
 
+interface GigabitEthernet0/0
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 roxirules
+exit
 
-R1(config-if)# ip ospf authentication message-digest
-R1(config-if)# ip ospf message-digest-key 1 md5 letsconfig
-show ip ospf interface
+interface GigabitEthernet0/1
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 roxirules
+exit
+
+interface GigabitEthernet0/2
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 roxirules
+exit
+```
+
+#### East Router 2
+
+```sh
+ena
+configure terminal
+interface GigabitEthernet0/0
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 roxirules
+exit
+```
+
+#### West Router 4
+
+```sh
+ena
+configure terminal
+interface GigabitEthernet0/0
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 roxirules
+exit
+```
+
+### Test to confirm
+
+`sh ip ospf interface`
+
+<img width="544" height="275" alt="{43AA9AF6-271B-4EEB-9AF0-C0FAF239891A}" src="https://github.com/user-attachments/assets/69dcb751-1971-447e-a107-e460c48edfeb" />
