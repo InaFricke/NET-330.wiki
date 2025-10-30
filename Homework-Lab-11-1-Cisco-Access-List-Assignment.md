@@ -92,3 +92,47 @@ On routers 1, 2, and 3
 ```sh
 write memory
 ```
+
+## Configuring an Extended ACL
+When greater granularity is required, you should use an extended ACL. Extended ACLs can filter traffic based on more than just source address. Extended ACLs can filter on protocol, source, and destination IP addresses, and source and destination port numbers.
+
+An additional policy for this network states that devices from the 192.168.10.0/24 LAN are only permitted to reach internal networks. Computers on this LAN are not permitted to access the Internet. Therefore, these users must be blocked from reaching the IP address 200.200.200.1. Because this requirement needs to enforce both source and destination, an extended ACL is needed.
+
+1. Create the extended ACL on R2
+```sh
+R2> enable
+R2# configure terminal
+R2(config)# ip access-list extended EXTEND-1
+R2(config-ext-nacl)# deny ip 192.168.10.0 0.0.0.255 host 200.200.200.1
+R2(config-ext-nacl)# permit ip any any
+R2(config-ext-nacl)# exit
+```
+
+2. Apply ACL to the interface
+```sh
+R2(config)# interface serial 0/0/0
+R2(config-if)# ip access-group EXTEND-1 out
+R2(config-if)# exit
+R2(config)# exit
+```
+
+3. Check
+```sh
+R2# show ip access-lists EXTEND-1
+R2# show ip interface serial 0/0/0
+```
+
+Test 1: From PC-1 ping 200.200.200.1. Expected Result: ❌ Ping should FAIL - PC-1 (192.168.10.0/24 network) is blocked from reaching 200.200.200.1.
+```sh
+PC-1> ping 200.200.200.1
+```
+
+Test 2: From PC-1 ping 192.168.30.10 (PC-5). Expected Result: ✅ Ping should SUCCEED - PC-1 can reach other internal networks.
+```sh
+PC-1> ping 192.168.30.10
+```
+
+On routers 1, 2, and 3
+```sh
+write memory
+```
