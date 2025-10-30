@@ -49,3 +49,46 @@ On routers 1,2, and 3
 write memory
 ```
 ***
+
+## Control Access to the VTY Lines with a Standard ACL
+It is good practice to restrict access to the router VTY lines for remote administration. An ACL can be applied to the VTY lines, allowing you to restrict access to specific hosts or networks. In this task, you will configure a standard ACL to permit hosts from two networks to access the VTY lines. All other hosts are denied.
+
+1. Configure a standard ACL on R1
+```sh
+R1> enable
+R1# configure terminal
+R1(config)# ip access-list standard STND-2
+R1(config-std-nacl)# permit 10.2.2.0 0.0.0.3
+R1(config-std-nacl)# permit 192.168.30.0 0.0.0.255
+R1(config-std-nacl)# deny any
+R1(config-std-nacl)# exit
+```
+
+2. Apply ACL to VTY lines
+```sh
+R1(config)# line vty 0 4
+R1(config-line)# access-class STND-2 in
+R1(config-line)# exit
+R1(config)# exit
+```
+
+3. Check
+```sh
+R1# show ip access-lists STND-2
+R1# show running-config | section line vty
+```
+
+Test 1: From R2 telnet to R1. Expected Result: ❌ Connection should be REFUSED - R2's IP is NOT in the permitted networks.
+```sh
+R2# telnet [R1's IP address]
+```
+
+Test 2: From R3 telnet to R1. Expected Result: ✅ Connection should be ACCEPTED - R3 has an IP in one of the permitted networks. You'll be prompted for the VTY password.
+```sh
+R3# telnet [R1's IP address]
+```
+
+On routers 1, 2, and 3
+```sh
+write memory
+```
