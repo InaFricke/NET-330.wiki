@@ -41,6 +41,9 @@ R3(config)# exit
 R3# show ip access-lists
 R3# show ip interface serial 0/0/0
 ```
+
+<img width="268" height="391" alt="image" src="https://github.com/user-attachments/assets/99533efd-2744-4214-9571-5be2816bc1c7" />
+
 On PC3 ping 192.168.30.10 Expected Result: Ping should FAIL - PC3 is blocked because its source IP (192.168.11.10) is within the denied 192.168.11.0/24 network.
 
 On routers 1,2, and 3
