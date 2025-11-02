@@ -124,4 +124,24 @@ R1# write memory
 
 ```
 
+Ping to 192.168.20.200 worked it should have failed. 
+
+```sh
+R1# show ip access-lists
+R1# show running-config | section interface FastEthernet0/0
+```
+
+<img width="285" height="442" alt="image" src="https://github.com/user-attachments/assets/d20f1cb1-2d9b-4cdc-aa15-daab40fb1f42" />
+
+ACL needs to be applyed to outdbound 
+
+```sh
+R1# configure terminal
+R1(config)# interface fastEthernet 0/0
+R1(config-if)# no ip access-group BONUS-TASKS in
+R1(config-if)# ip access-group BONUS-TASKS out
+R1(config-if)# exit
+R1(config)# exit
+R1# write memory
+```
 
