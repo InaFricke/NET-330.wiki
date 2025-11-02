@@ -102,22 +102,26 @@ write memory
 
 # Bonus Task's 2 and 3
 
-### Option 2: Only Mail Access to Mail Server
+### Option 2-3 Mail and Web server
 
 ```sh
-R1(config)# ip access-list extended MAIL-SERVER
+
+R1> enable
+R1# configure terminal
+R1(config)# ip access-list extended BONUS-TASKS
 R1(config-ext-nacl)# permit tcp any host 192.168.20.200 eq 25
 R1(config-ext-nacl)# deny ip any host 192.168.20.200
-R1(config-ext-nacl)# permit ip any any
-R1(config-ext-nacl)# exit
-``` 
-
-### Option 3: Only Web Access to Web Server
-
-```sh
-R1(config)# ip access-list extended WEB-SERVER
 R1(config-ext-nacl)# permit tcp any host 192.168.20.201 eq 80
 R1(config-ext-nacl)# deny ip any host 192.168.20.201
 R1(config-ext-nacl)# permit ip any any
 R1(config-ext-nacl)# exit
-``` 
+
+R1(config)# interface fastEthernet 0/0
+R1(config-if)# ip access-group BONUS-TASKS in
+R1(config-if)# exit
+R1(config)# exit
+R1# write memory
+
+```
+
+
