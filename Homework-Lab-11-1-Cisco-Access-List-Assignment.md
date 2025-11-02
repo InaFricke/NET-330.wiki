@@ -41,7 +41,7 @@ R3(config)# exit
 R3# show ip access-lists
 R3# show ip interface serial 0/0/0
 ```
-On PC3 ping 192.168.30.10 Expected Result: ❌ Ping should FAIL - PC3 is blocked because its source IP (192.168.11.10) is within the denied 192.168.11.0/24 network.
+On PC3 ping 192.168.30.10 Expected Result: Ping should FAIL - PC3 is blocked because its source IP (192.168.11.10) is within the denied 192.168.11.0/24 network.
 
 On routers 1,2, and 3
 
@@ -49,49 +49,6 @@ On routers 1,2, and 3
 write memory
 ```
 ***
-
-## Control Access to the VTY Lines with a Standard ACL
-It is good practice to restrict access to the router VTY lines for remote administration. An ACL can be applied to the VTY lines, allowing you to restrict access to specific hosts or networks. In this task, you will configure a standard ACL to permit hosts from two networks to access the VTY lines. All other hosts are denied.
-
-1. Configure a standard ACL on R1
-```sh
-R1> enable
-R1# configure terminal
-R1(config)# ip access-list standard STND-2
-R1(config-std-nacl)# permit 10.2.2.0 0.0.0.3
-R1(config-std-nacl)# permit 192.168.30.0 0.0.0.255
-R1(config-std-nacl)# deny any
-R1(config-std-nacl)# exit
-```
-
-2. Apply ACL to VTY lines
-```sh
-R1(config)# line vty 0 4
-R1(config-line)# access-class STND-2 in
-R1(config-line)# exit
-R1(config)# exit
-```
-
-3. Check
-```sh
-R1# show ip access-lists STND-2
-R1# show running-config | section line vty
-```
-
-Test 1: From R2 telnet to R1. Expected Result: ❌ Connection should be REFUSED - R2's IP is NOT in the permitted networks.
-```sh
-R2# telnet [R1's IP address]
-```
-
-Test 2: From R3 telnet to R1. Expected Result: ✅ Connection should be ACCEPTED - R3 has an IP in one of the permitted networks. You'll be prompted for the VTY password.
-```sh
-R3# telnet [R1's IP address]
-```
-
-On routers 1, 2, and 3
-```sh
-write memory
-```
 
 ## Configuring an Extended ACL
 When greater granularity is required, you should use an extended ACL. Extended ACLs can filter traffic based on more than just source address. Extended ACLs can filter on protocol, source, and destination IP addresses, and source and destination port numbers.
@@ -127,7 +84,7 @@ Test 1: From PC-1 ping 200.200.200.1. Expected Result: ❌ Ping should FAIL - PC
 PC-1> ping 200.200.200.1
 ```
 
-Test 2: From PC-1 ping 192.168.30.10 (PC-5). Expected Result: ✅ Ping should SUCCEED - PC-1 can reach other internal networks.
+Test 2: From PC-1 ping 192.168.30.10 (PC-5). Ping should SUCCEED - PC-1 can reach other internal networks.
 ```sh
 PC-1> ping 192.168.30.10
 ```
@@ -136,3 +93,28 @@ On routers 1, 2, and 3
 ```sh
 write memory
 ```
+
+
+***
+
+# Bonus Task's 2 and 3
+
+### Option 2: Only Mail Access to Mail Server
+
+```sh
+R1(config)# ip access-list extended MAIL-SERVER
+R1(config-ext-nacl)# permit tcp any host 192.168.20.200 eq 25
+R1(config-ext-nacl)# deny ip any host 192.168.20.200
+R1(config-ext-nacl)# permit ip any any
+R1(config-ext-nacl)# exit
+``` 
+
+### Option 3: Only Web Access to Web Server
+
+```sh
+R1(config)# ip access-list extended WEB-SERVER
+R1(config-ext-nacl)# permit tcp any host 192.168.20.201 eq 80
+R1(config-ext-nacl)# deny ip any host 192.168.20.201
+R1(config-ext-nacl)# permit ip any any
+R1(config-ext-nacl)# exit
+``` 
