@@ -82,7 +82,7 @@ R2# show ip access-lists EXTEND-1
 R2# show ip interface serial 0/0/0
 ```
 
-Test 1: From PC-1 ping 200.200.200.1. Expected Result: ❌ Ping should FAIL - PC-1 (192.168.10.0/24 network) is blocked from reaching 200.200.200.1.
+Test 1: From PC-1 ping 200.200.200.1. Expected Result: Ping should FAIL - PC-1 (192.168.10.0/24 network) is blocked from reaching 200.200.200.1.
 ```sh
 PC-1> ping 200.200.200.1
 ```
