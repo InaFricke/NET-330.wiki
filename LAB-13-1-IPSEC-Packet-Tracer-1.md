@@ -23,6 +23,8 @@ on champ:
 champ-router(config)#ip route 0.0.0.0 0.0.0.0 216.93.144.1
 champ-router(config)#exit
 ``
+
+
 Device | Interface | Location | IP Address | Subnet Mask
 -- | -- | -- | -- | --
 Champlain Router | fa0/0  | Public side | 216.93.144.2 | 255.255.255.0
